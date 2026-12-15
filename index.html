@@ -3,12 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arsya — Mechatronics</title>
-<meta name="description" content="Arsya, B.Eng. Mechatronics student at Hochschule Niederrhein in Krefeld. Robots, ESP32 and lean production.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>Bagas Arsya — Mechatronics</title>
+<meta name="description" content="Bagas Arsya, B.Eng. Mechatronics student at Hochschule Niederrhein in Krefeld. Robots, ESP32 and lean production.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Ctext x='5' y='25' font-family='Arial' font-weight='900' font-size='24' fill='%23f2efe8'%3EA%3C/text%3E%3Crect x='23' y='20' width='5' height='5' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bagasarsya.github.io/Portofolio/">
+<meta property="og:title" content="Bagas Arsya — Mechatronics">
+<meta property="og:description" content="B.Eng. Mechatronics student in Krefeld. Rescue drone ground station in ROS 2, ESP32 rover, lean production.">
+<meta property="og:image" content="https://bagasarsya.github.io/Portofolio/assets/garuda/garuda-trailer-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* self-hosted fonts: no visitor IP goes to Google (DSGVO) */
+  @font-face{ font-family:'Archivo'; font-style:normal; font-weight:400 900; font-stretch:62% 125%; font-display:swap; src:url(assets/fonts/archivo-latin.woff2) format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face{ font-family:'Archivo'; font-style:normal; font-weight:400 900; font-stretch:62% 125%; font-display:swap; src:url(assets/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face{ font-family:'JetBrains Mono'; font-style:normal; font-weight:400 600; font-display:swap; src:url(assets/fonts/jetbrainsmono-latin.woff2) format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face{ font-family:'JetBrains Mono'; font-style:normal; font-weight:400 600; font-display:swap; src:url(assets/fonts/jetbrainsmono-latin-ext.woff2) format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
   :root{
     --paper:#f2efe8;
     --paper-2:#e8e3d8;
@@ -16,6 +26,7 @@
     --muted:#6a665d;
     --line:#d3cdc0;
     --orange:#ff5a1f;
+    --orange-text:#c2410c; /* orange for text on paper: 5:1 contrast vs 2.7:1 */
     --dim:#a19c90;
     --mono:'JetBrains Mono', ui-monospace, monospace;
     --sans:'Archivo', system-ui, sans-serif;
@@ -24,6 +35,7 @@
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
+  [id]{ scroll-margin-top:56px; } /* keep anchor targets clear of the sticky bar */
   body{ background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.55; overflow-x:hidden; }
   img,video{ display:block; max-width:100%; }
   a{ color:inherit; }
@@ -48,12 +60,12 @@
   .hire{ display:inline-block; background:var(--ink); color:var(--paper); padding:8px 14px; text-decoration:none; transition:background .2s, color .2s; }
   .hire:hover{ background:var(--orange); color:var(--ink); }
   .scrollbar{ position:absolute; left:0; bottom:-1.5px; height:3px; width:100%; background:var(--orange); transform-origin:left; transform:scaleX(0); }
-  @media (max-width:720px){ .bar nav{ display:none; } }
+  @media (max-width:720px){ .bar nav a:not([href="#work"]){ display:none; } }
 
   /* =========================================================
      INTRO / ABOUT (first screen)
      ========================================================= */
-  .intro{ min-height:calc(100svh - 56px); display:flex; flex-direction:column; padding:clamp(20px,3vw,32px) 0 clamp(18px,2.5vw,28px); position:relative; }
+  .intro{ padding:clamp(20px,3vw,32px) 0 clamp(28px,4vw,48px); position:relative; }
   .intro > .wrap{ width:100%; flex:1; display:flex; flex-direction:column; }
 
   .greet-row{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
@@ -68,21 +80,22 @@
   .lang-switch button:hover{ background:var(--orange); color:var(--ink); }
 
   .name{ font-size:min(30vw, 24rem); line-height:.8; font-weight:850; text-transform:uppercase; white-space:nowrap; margin:clamp(10px,2vw,24px) 0 clamp(14px,2vw,22px) -.02em; user-select:none; }
-  .name .nl{ display:inline-block; font-variation-settings:"wdth" var(--w,68), "wght" var(--g,850); transition:color .3s; transform:translateY(110%); }
+  .name .nl{ display:inline-block; font-variation-settings:"wdth" var(--w,68), "wght" var(--g,850); transition:color .3s, font-variation-settings .35s; transform:translateY(110%); }
   .name.in .nl{ animation:nameUp 1s var(--ease) forwards; animation-delay:calc(var(--i) * .08s); }
   .name .nl.hot{ color:var(--orange); }
   .name-clip{ overflow:hidden; padding-top:.05em; }
   @keyframes nameUp{ to{ transform:none; } }
 
-  .role{ font-size:clamp(1.25rem,2.8vw,2.1rem); font-weight:600; line-height:1.2; display:flex; flex-wrap:wrap; gap:0 .35em; }
-  .rot{ display:inline-block; position:relative; color:var(--orange); }
-  .rot .w{ display:inline-block; animation:wIn .55s var(--ease); }
-  .rot .w.out{ animation:wOut .3s ease forwards; }
-  @keyframes wIn{ from{ transform:translateY(60%); opacity:0; } }
-  @keyframes wOut{ to{ transform:translateY(-60%); opacity:0; } }
-  .caret{ display:inline-block; width:.08em; height:.9em; background:var(--ink); margin-left:3px; vertical-align:-.08em; animation:blink 1s steps(2) infinite; }
+  .role{ font-size:clamp(1.25rem,2.8vw,2.1rem); font-weight:600; line-height:1.2; max-width:34ch; }
+  .role em{ font-style:normal; color:var(--orange-text); }
+  .cta{ align-self:flex-start; display:inline-flex; align-items:center; gap:14px; margin-top:clamp(20px,3vw,32px); padding:6px 18px 6px 6px; border:1.5px solid var(--ink); background:var(--ink); color:var(--paper); text-decoration:none; transition:background .2s, color .2s, box-shadow .2s, transform .2s; }
+  .cta img{ width:112px; aspect-ratio:16/9; object-fit:cover; }
+  .cta b{ display:block; font-size:1.05rem; }
+  .cta small{ display:block; color:var(--dim); }
+  .cta:hover{ background:var(--orange); color:var(--ink); box-shadow:6px 6px 0 var(--ink); transform:translate(-3px,-3px); }
+  .cta:hover small{ color:var(--ink); }
 
-  .intro-bottom{ margin-top:auto; padding-top:clamp(24px,4vw,40px); }
+  .intro-bottom{ padding-top:clamp(28px,4vw,48px); }
   .facts{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); }
   .facts div + div{ padding-left:12px; border-left:1px solid var(--line); }
   .facts div{ padding:12px 12px 12px 0; }
@@ -93,20 +106,16 @@
   }
   .facts dt{ color:var(--muted); margin-bottom:2px; }
   .facts dd{ font-weight:700; line-height:1.25; }
-  .facts .open dd{ color:var(--orange); }
+  .facts .open dd{ color:var(--orange-text); }
 
 
-  .scroll-cue{ display:flex; align-items:center; gap:10px; margin-top:clamp(18px,3vw,28px); text-decoration:none; width:max-content; }
-  .scroll-cue .arrow{ display:inline-grid; place-items:center; width:34px; height:34px; border:1.5px solid var(--ink); border-radius:50%; animation:bob 1.8s ease-in-out infinite; }
-  .scroll-cue:hover .arrow{ background:var(--orange); }
-  @keyframes bob{ 50%{ transform:translateY(6px); } }
 
 
   /* ---------- about more ---------- */
   .about{ padding:clamp(56px,8vw,110px) 0; border-top:1.5px solid var(--ink); }
   .about-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(28px,5vw,72px); }
   .lead{ font-size:clamp(1.35rem,2.3vw,1.8rem); line-height:1.35; font-weight:500; max-width:30ch; }
-  .lead mark{ background:none; color:var(--orange); font-weight:700; }
+  .lead mark{ background:none; color:var(--orange-text); font-weight:700; }
   .about-grid p.body{ margin-top:18px; max-width:52ch; }
 
   .journey{ margin-top:clamp(28px,4vw,44px); border:1.5px solid var(--ink); padding:16px 16px 12px; background:#fff9ee; }
@@ -165,7 +174,8 @@
 
   .sec{ padding:clamp(64px,9vw,120px) 0; }
   .sec-head{ display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:baseline; margin-bottom:clamp(28px,4vw,48px); }
-  .sec-head .num{ color:var(--orange); }
+  .sec-head .num{ color:var(--orange-text); }
+  .band .sec-head .num{ color:var(--orange); }
   @media (max-width:600px){ .sec-head{ grid-template-columns:1fr; gap:6px; } }
 
   .band{ background:var(--ink); color:var(--paper); }
@@ -183,8 +193,7 @@
   .video-frame{ position:relative; border:1.5px solid #3a3a3a; background:#000; }
   .video-frame video{ width:100%; aspect-ratio:16/9; object-fit:cover; }
   .video-frame .label{ position:absolute; top:12px; left:12px; background:var(--orange); color:var(--ink); padding:5px 9px; pointer-events:none; display:flex; align-items:center; gap:8px; }
-  .video-frame .label::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--ink); animation:blink 1.2s steps(2) infinite; }
-  @keyframes blink{ 50%{ opacity:0; } }
+  .video-frame .label::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--ink); }
 
   .story{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); margin-top:clamp(40px,6vw,72px); }
   .story p{ max-width:52ch; margin-bottom:16px; }
@@ -199,9 +208,7 @@
   .pins{ position:relative; border:1.5px solid #3a3a3a; }
   .pins img{ width:100%; height:auto; }
   .pin{ position:absolute; width:28px; height:28px; margin:-14px 0 0 -14px; padding:0; border:0; border-radius:50%; background:var(--orange); color:var(--ink); font:600 .78rem/28px var(--mono); text-align:center; box-shadow:0 0 0 3px rgba(18,18,18,.55); cursor:pointer; transition:transform .25s cubic-bezier(.2,1.6,.4,1), background .2s; }
-  .pin::after{ content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--orange); animation:ping 2s ease-out infinite; }
   .pin.on{ transform:scale(1.35); background:var(--paper); }
-  @keyframes ping{ from{ transform:scale(1); opacity:.9; } to{ transform:scale(2.4); opacity:0; } }
   .legend h4{ font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:18px; }
   .legend ol{ list-style:none; counter-reset:p; }
   .legend li{ counter-increment:p; display:grid; grid-template-columns:36px 1fr; gap:8px; padding:12px 0; border-top:1px solid #333; cursor:pointer; transition:padding-left .3s ease, background .3s; }
@@ -220,41 +227,14 @@
   .duo figcaption{ padding:10px 12px; border-top:1.5px solid #3a3a3a; color:var(--dim); background:var(--ink); position:relative; }
   @media (max-width:760px){ .duo{ grid-template-columns:1fr; } }
 
-  .p2{ display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(28px,5vw,72px); align-items:start; }
-  .p2 h3{ font-size:clamp(2.4rem,5.4vw,4.4rem); }
-  .p2 .sub{ margin:14px 0 22px; color:var(--muted); }
-  .p2 p{ max-width:50ch; margin-bottom:16px; }
-  .vsm{ border:1.5px solid var(--ink); background:#fff9ee; padding:clamp(16px,2.5vw,26px); }
-  .vsm .row{ margin-bottom:22px; }
-  .vsm .row > .mono{ display:flex; justify-content:space-between; margin-bottom:10px; }
-  .flow{ display:flex; align-items:center; }
-  .box{ flex:1; border:1.5px solid var(--ink); padding:10px 6px; text-align:center; font-weight:700; font-size:.88rem; font-stretch:85%; text-transform:uppercase; background:var(--paper); min-width:0; transition:transform .2s; }
-  .box:hover{ transform:translateY(-3px); }
-  .tri{ flex:0 0 26px; text-align:center; font:600 .7rem var(--mono); color:var(--muted); }
-  .tri::before{ content:""; display:block; width:0; height:0; margin:0 auto 2px; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:11px solid var(--ink); }
-  .row.soll .box{ background:var(--orange); }
-  .row.soll .arrow{ flex:0 0 22px; height:1.5px; background:var(--ink); position:relative; }
-  .row.soll .arrow::after{ content:""; position:absolute; right:-1px; top:-4px; border-left:7px solid var(--ink); border-top:4.5px solid transparent; border-bottom:4.5px solid transparent; }
-  .track{ position:relative; height:12px; margin-top:10px; border-bottom:1.5px dashed var(--line); }
-  .part{ position:absolute; top:0; left:0; width:12px; height:12px; background:var(--ink); }
-  .row.soll .part{ background:var(--orange); outline:1.5px solid var(--ink); }
-  .vsm.in .row.ist .part{ animation:ist 9s linear infinite; }
-  .vsm.in .row.soll .part{ animation:soll 9s linear infinite; }
-  @keyframes ist{ 0%{ left:0; } 10%{ left:24%; } 32%{ left:24%; } 42%{ left:50%; } 64%{ left:50%; } 74%{ left:76%; } 92%{ left:76%; } 100%{ left:calc(100% - 12px); } }
-  @keyframes soll{ 0%{ left:0; } 33%{ left:calc(100% - 12px); } 100%{ left:calc(100% - 12px); } }
-  .race{ display:flex; justify-content:space-between; margin-top:-8px; color:var(--muted); }
-  .vsm-note{ margin-top:14px; color:var(--muted); font-size:.85rem; }
-  @media (max-width:860px){ .p2{ grid-template-columns:1fr; } }
-
   /* ---------- Garuda ---------- */
   .g-status{ display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--ink); padding:5px 10px; width:max-content; max-width:100%; line-height:1.4; }
-  .g-status i{ width:8px; height:8px; border-radius:50%; background:var(--orange); flex:none; animation:gpulse 1.4s ease-in-out infinite; }
-  @keyframes gpulse{ 50%{ opacity:.3; } }
+  .g-status i{ width:8px; height:8px; border-radius:50%; background:var(--orange); flex:none; }
   .garuda .kancil-title h3{ color:var(--ink); }
   .garuda .split.done .ch:hover{ color:var(--orange); }
   .garuda .kancil-title .tagline strong{ color:var(--ink); }
   .g-role{ display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:baseline; border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); padding:14px 0; margin-bottom:clamp(28px,4vw,44px); }
-  .g-role .mono{ color:var(--orange); }
+  .g-role .mono{ color:var(--orange-text); }
   .g-role p{ font-size:clamp(1.05rem,1.8vw,1.3rem); font-weight:500; }
   .g-role b{ font-weight:800; }
   @media (max-width:600px){ .g-role{ grid-template-columns:1fr; gap:4px; } }
@@ -262,8 +242,6 @@
   .trailer video{ width:100%; aspect-ratio:16/9; display:block; object-fit:cover; }
   .sound-btn{ position:absolute; right:14px; bottom:18px; display:flex; align-items:center; gap:8px; background:var(--orange); color:var(--ink); border:1.5px solid var(--ink); padding:10px 14px; cursor:pointer; font-weight:600; transition:transform .2s, background .2s; }
   .sound-btn:hover{ transform:translateY(-2px); background:var(--paper); }
-  .sound-btn[aria-pressed="false"]{ animation:nudge 2.4s ease-in-out infinite; }
-  @keyframes nudge{ 0%,80%,100%{ transform:none; } 85%{ transform:translateY(-4px); } 90%{ transform:none; } 95%{ transform:translateY(-2px); } }
   .trailer-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.15); }
   .trailer-bar i{ display:block; height:100%; background:var(--orange); transform-origin:left; transform:scaleX(0); }
   @media (max-width:600px){
@@ -282,6 +260,7 @@
   .anatomy.light{ grid-template-columns:1fr 1fr; }
   .anatomy.light .legend li{ border-top-color:var(--line); }
   .anatomy.light .legend li span, .anatomy.light .legend .hint{ color:var(--muted); }
+  .anatomy.light .legend li.on b{ color:var(--orange-text); }
   .anatomy.light .legend li.on{ background:linear-gradient(90deg, rgba(255,90,31,.14), transparent 75%); }
   .g-label{ color:var(--muted); margin-bottom:12px; }
   .stats{ display:grid; grid-template-columns:1fr 1fr; border-top:1.5px solid var(--ink); }
@@ -338,8 +317,6 @@
 </head>
 <body>
 
-<div class="cursor" aria-hidden="true"></div>
-
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#top">Arsya<b>.</b></a>
@@ -371,13 +348,15 @@
         <h1 class="name" id="name" aria-label="Arsya">Arsya</h1>
       </div>
 
-      <p class="role fade" style="--d:.6s">
-        <span>Mechatronics student who</span>
-        <span class="rot" id="rot"><span class="w">builds robots that drive.</span></span><span class="caret" aria-hidden="true"></span>
-      </p>
+      <p class="role fade" style="--d:.6s">Mechatronics student building <em>rescue&#8209;drone simulations in ROS&nbsp;2</em> and <em>ESP32 robots</em> that actually move.</p>
+
+      <a class="cta fade" href="#garuda" style="--d:.8s">
+        <img src="assets/garuda/garuda-trailer-poster.jpg" alt="" width="112" height="63">
+        <span><b>▶ Watch the Garuda trailer</b><small class="mono">Project 01 · ROS 2 · Gazebo</small></span>
+      </a>
 
       <div class="intro-bottom">
-        <dl class="facts fade" style="--d:.8s">
+        <dl class="facts fade" style="--d:1s">
           <div><dt class="mono">Studying</dt><dd>B.Eng. Mechatronics</dd></div>
           <div><dt class="mono">University</dt><dd>Hochschule Niederrhein</dd></div>
           <div><dt class="mono">Based in</dt><dd>Krefeld, Germany</dd></div>
@@ -385,8 +364,6 @@
         </dl>
 
       </div>
-
-      <a class="scroll-cue mono fade" href="#about" style="--d:1.2s"><span class="arrow">↓</span> More about me, then my work</a>
     </div>
   </section>
 
@@ -407,9 +384,7 @@
             <path class="route" id="route" d="M30 105 C 180 10, 420 0, 570 40"/>
             <circle class="city home" cx="30" cy="105" r="7"/>
             <circle class="city" cx="570" cy="40" r="7"/>
-            <circle class="traveler" r="6">
-              <animateMotion dur="5s" repeatCount="indefinite" path="M30 105 C 180 10, 420 0, 570 40"/>
-            </circle>
+            <circle class="traveler" cx="570" cy="40" r="6"/>
           </svg>
           <div class="lbls"><span class="km">Indonesia</span><span class="km">Krefeld</span></div>
         </div>
@@ -419,7 +394,7 @@
         <div class="langs rise" role="group" aria-label="Languages">
           <button type="button" data-lang="id" aria-pressed="false"><strong>ID</strong><span class="mono">Native</span></button>
           <button type="button" data-lang="de" aria-pressed="false"><strong>DE</strong><span class="mono">B2</span></button>
-          <button type="button" data-lang="en" aria-pressed="true"><strong>EN</strong><span class="mono">Good</span></button>
+          <button type="button" data-lang="en" aria-pressed="true"><strong>EN</strong><span class="mono">B2</span></button>
         </div>
         <p class="langs-note mono rise">Click one: the greeting at the top switches language</p>
 
@@ -442,7 +417,7 @@
   <!-- ===================== WORK ===================== -->
   <section class="work-intro" id="work">
     <div class="wrap">
-      <div class="top mono"><span>Selected work</span><span>03 projects</span></div>
+      <div class="top mono"><span>Selected work</span><span>02 projects</span></div>
       <h2 class="display lines reveal-on-scroll">
         <span class="line"><span style="--i:0">Things I've</span></span>
         <span class="line"><span style="--i:1"><em>built.</em></span></span>
@@ -450,7 +425,6 @@
       <nav class="work-index">
         <a href="#garuda" class="rise"><span class="mono" style="color:var(--orange)">01</span><span class="t">Garuda — rescue drone ground station</span><span class="go mono">ROS 2 →</span></a>
         <a href="#kancil" class="rise" style="--d:.08s"><span class="mono" style="color:var(--orange)">02</span><span class="t">Kancil — Wi-Fi scout rover</span><span class="go mono">ESP32 →</span></a>
-        <a href="#vsm" class="rise" style="--d:.16s"><span class="mono" style="color:var(--orange)">03</span><span class="t">Wertstromanalyse</span><span class="go mono">Lean →</span></a>
       </nav>
     </div>
   </section>
@@ -540,7 +514,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="num mono">Project 02</span>
-        <span class="mono muted">ESP32 · Wi-Fi · Autonomous · Semester 1</span>
+        <span class="mono muted">ESP32 · Wi-Fi · Autonomous</span>
       </div>
 
       <div class="kancil-title">
@@ -607,49 +581,6 @@
     </div>
   </section>
 
-  <!-- PROJECT 03 — WERTSTROM -->
-  <section class="sec" id="vsm">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num mono">Project 03</span>
-        <span class="mono muted">Lean Production · Group project</span>
-      </div>
-      <div class="p2">
-        <div class="rise">
-          <h3 class="display">Wertstrom&shy;analyse</h3>
-          <p class="sub mono">Innovativ Mechanik GmbH (fictional case)</p>
-          <p>For the Lean Production course, our group mapped the full value stream of a fictional manufacturer.
-          First we documented the <b>IST</b> state: where material waits, where it piles up as inventory, and how long it takes to get through the plant.</p>
-          <p>Then we designed the <b>SOLL</b> state with less waiting and a smoother flow, and presented it orally to the class.</p>
-        </div>
-        <div class="vsm rise" aria-label="Simplified diagram: the current state has inventory between every process step, the target state flows directly">
-          <div class="row ist">
-            <div class="mono"><span>IST — current state</span><span>waiting between steps</span></div>
-            <div class="flow">
-              <div class="box">Saw</div><div class="tri">I</div>
-              <div class="box">Mill</div><div class="tri">I</div>
-              <div class="box">Drill</div><div class="tri">I</div>
-              <div class="box">Ship</div>
-            </div>
-            <div class="track"><span class="part"></span></div>
-          </div>
-          <div class="row soll">
-            <div class="mono"><span>SOLL — target state</span><span>continuous flow</span></div>
-            <div class="flow">
-              <div class="box">Saw</div><div class="arrow"></div>
-              <div class="box">Mill</div><div class="arrow"></div>
-              <div class="box">Drill</div><div class="arrow"></div>
-              <div class="box">Ship</div>
-            </div>
-            <div class="track"><span class="part"></span></div>
-          </div>
-          <p class="race mono"><span>Same part, same steps</span><span>■ IST &nbsp; <b style="color:var(--orange)">■</b> SOLL</span></p>
-          <p class="vsm-note">Simplified illustration of the method. Triangle with “I” = inventory waiting between steps. Watch how long the part sits in each buffer.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="contact" id="contact">
@@ -669,7 +600,7 @@
         <a href="https://www.linkedin.com/in/bagas-arsya-b026a9226/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://www.instagram.com/bagasarsya/" target="_blank" rel="noopener">Instagram ↗</a>
       </nav>
-      <span>© 2026 Arsya · Krefeld</span>
+      <span>© 2026 Bagas Arsya · Krefeld</span>
     </div>
   </div>
 </footer>
@@ -686,31 +617,34 @@
   const letters = $$('.nl', name);
   let mx = null, my = null, introVisible = true;
   const intro = $('#intro');
-  intro.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+  // only animates while the pointer is over the intro; at rest the letters keep their CSS defaults
+  let ticking = false;
+  intro.addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (!ticking && !reduce && fine) { ticking = true; requestAnimationFrame(tickName); }
+  });
   intro.addEventListener('pointerleave', () => { mx = my = null; });
-  new IntersectionObserver(([e]) => { introVisible = e.isIntersecting; if (introVisible && !reduce) requestAnimationFrame(tickName); }).observe(intro);
-  function tickName(t) {
-    letters.forEach((el, i) => {
-      let s;
-      if (mx !== null) {
-        const r = el.getBoundingClientRect();
-        const d = Math.hypot(mx - (r.left + r.width / 2), (my - (r.top + r.height / 2)) * 0.5);
-        s = Math.max(0, 1 - d / (r.height * 1.2));
-      } else {
-        s = Math.pow((Math.sin(t / 650 - i * 0.9) + 1) / 2, 4) * 0.85;   // idle wave
-      }
+  function tickName() {
+    if (mx === null) {
+      letters.forEach(el => { el.style.removeProperty('--w'); el.style.removeProperty('--g'); el.classList.remove('hot'); });
+      ticking = false;
+      return;
+    }
+    letters.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const d = Math.hypot(mx - (r.left + r.width / 2), (my - (r.top + r.height / 2)) * 0.5);
+      const s = Math.max(0, 1 - d / (r.height * 1.2));
       el.style.setProperty('--w', (62 + s * 63).toFixed(1));
       el.style.setProperty('--g', (600 + s * 300).toFixed(0));
       el.classList.toggle('hot', s > 0.55);
     });
-    if (introVisible) requestAnimationFrame(tickName);
+    requestAnimationFrame(tickName);
   }
 
   /* ---------- greeting in three languages ---------- */
   const greetings = { id: 'Halo, saya', de: 'Hallo, ich bin', en: "Hi, I'm" };
-  const order = ['en', 'id', 'de'];
   const greet = $('.greet');
-  let lang = 'en', autoGreet = null;
+  let lang = 'en';
   function setLang(l) {
     if (l === lang) return;
     lang = l;
@@ -725,24 +659,8 @@
     setTimeout(() => old.remove(), 500);
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   }
-  $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
-    clearInterval(autoGreet);
-    setLang(b.dataset.lang);
-  }));
-  if (!reduce) autoGreet = setInterval(() => setLang(order[(order.indexOf(lang) + 1) % 3]), 2600);
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
-  /* ---------- rotating role ---------- */
-  const roles = ['builds robots that drive.', 'simulates rescue drones in ROS 2.', 'maps value streams.', 'speaks three languages.', 'is looking for a Werkstudent role.'];
-  const rot = $('#rot');
-  let ri = 0;
-  if (!reduce) setInterval(() => {
-    const w = rot.firstElementChild;
-    w.classList.add('out');
-    setTimeout(() => {
-      ri = (ri + 1) % roles.length;
-      rot.innerHTML = `<span class="w">${roles[ri]}</span>`;
-    }, 300);
-  }, 2800);
 
   /* ---------- entrance ---------- */
   requestAnimationFrame(() => {
@@ -766,7 +684,7 @@
     if (t.id === 'bench') setTimeout(() => t.classList.add('ready'), 1600);
     io.unobserve(t);
   }), { threshold: 0.15 });
-  $$('.rise, .split, .reveal-on-scroll, #bench, .vsm').forEach(el => io.observe(el));
+  $$('.rise, .split, .reveal-on-scroll, #bench').forEach(el => io.observe(el));
 
   /* ---------- journey line ---------- */
   const route = $('#route');
@@ -878,20 +796,15 @@
   /* ---------- numbered pins linked to a list (Kancil parts, Garuda steps) ---------- */
   $$('[data-pin-group]').forEach(group => {
     const pins = $$('.pin', group), rows = $$('.legend li', group);
-    let current = -1, timer = null;
     const select = i => {
-      current = i;
       pins.forEach(p => p.classList.toggle('on', +p.dataset.i === i));
       rows.forEach(r => r.classList.toggle('on', +r.dataset.i === i));
     };
-    const stopTour = () => { clearInterval(timer); timer = 0; };
     [...pins, ...rows].forEach(el => {
-      el.addEventListener('mouseenter', () => { stopTour(); select(+el.dataset.i); });
-      el.addEventListener('click', () => { stopTour(); select(+el.dataset.i); });
+      el.addEventListener('mouseenter', () => select(+el.dataset.i));
+      el.addEventListener('click', () => select(+el.dataset.i));
     });
-    if (!reduce) new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && timer === null) { select(0); timer = setInterval(() => select((current + 1) % pins.length), 2200); }
-    }, { threshold: 0.35 }).observe(pins[0].parentElement);
+    select(0);
   });
 
   /* ---------- count-up numbers ---------- */
